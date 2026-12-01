@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="Gündəm — Azərbaycan və dünyadan seçilmiş xəbərlər, təhlillər və müsahibələr.">
+  <title>Gündəm — Xəbərin etibarlı ünvanı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="shell utility-inner">
+      <div class="utility-left"><span class="live-indicator"></span><span>GÜNÜN GƏNCƏ XƏBƏRLƏRİ</span><span class="utility-divider"></span><time id="todayDate"></time></div>
+      <div class="utility-right"><span>Redaksiyadan birbaşa</span><button class="utility-admin" data-open-login>Redaksiya girişi <span>↗</span></button></div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="shell masthead-main">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Menyunu aç">☰</button>
+      <a class="wordmark" href="#top" aria-label="Gündəm ana səhifə"><span class="wordmark-symbol">G<span>.</span></span><span class="wordmark-name">GÜNDƏM<small>İNFORMASİYA PLATFORMASI</small></span></a>
+      <div class="masthead-center"><span class="masthead-rule"></span><span>HƏQİQƏTƏ YAXIN. GÜNDƏMƏ DAİR.</span><span class="masthead-rule"></span></div>
+      <div class="masthead-actions"><button class="search-button" id="searchToggle" aria-label="Axtarışı aç"><span>⌕</span><small>Axtarış</small></button><button class="theme-toggle" id="themeToggle" type="button" aria-label="Mövzunu dəyiş" title="Açıq / tünd mövzu"><span class="theme-icon">◐</span><small>Mövzu</small></button><button class="account-button" id="accountButton" type="button">Qeydiyyat <span>↗</span></button><button class="subscribe-button" id="topSubscribe">Bülletenə yazıl <span>↗</span></button></div>
+    </div>
+    <div class="nav-wrap">
+      <nav class="shell primary-nav" id="primaryNav" aria-label="Əsas menyu">
+        <a class="nav-item is-active" href="#top">Ana səhifə</a>
+        <a class="nav-item" href="#latest">Son xəbərlər</a>
+        <a class="nav-item" href="#categories">Kateqoriyalar</a>
+        <a class="nav-item" href="#analysis">Təhlil</a>
+        <a class="nav-item" href="#about">Haqqımızda</a>
+        <span class="nav-spacer"></span><span class="nav-note">Müstəqil baxış · Dəqiq məlumat</span>
+      </nav>
+    </div>
+    <div class="search-drawer" id="searchDrawer"><div class="shell search-drawer-inner"><span class="search-mark">⌕</span><input type="search" id="siteSearch" placeholder="Axtardığınız xəbəri yazın..." autocomplete="off"><kbd>ESC</kbd><button id="closeSearch" aria-label="Axtarışı bağla">×</button></div></div>
+  </header>
+
+  <main id="top">
+    <section class="breaking-strip"><div class="shell breaking-inner"><div class="breaking-label"><span class="live-indicator"></span> SON DƏQİQƏ</div><div class="breaking-copy" id="breakingCopy">Gündəm redaksiyası günün əsas mövzularını sizin üçün izləyir.</div><a href="#latest" class="breaking-link">Bütün xəbərlər <span>→</span></a></div></section>
+<section class="shell lead-section">
+      <div class="lead-heading reveal"><div class="section-kicker"><span></span> GÜNÜN MƏNZƏRƏSİ</div><div class="lead-heading-line"><h1>Gündəm dəyişir.<br><em>Biz izah edirik.</em></h1><p>Hadisələrin arxasındakı mənanı, qərarların təsirini və dünyada baş verənləri bir baxışda izləyin.</p></div></div>
+      <div class="lead-grid" id="leadGrid"></div>
+    </section>
+
+    <section class="ticker-band" aria-label="Xəbər lenti"><div class="ticker-inner"><span class="ticker-tag">GÜNDƏM / 24</span><div class="ticker-window"><div class="ticker-marquee" id="tickerMarquee"></div></div><span class="ticker-time" id="tickerTime"></span></div></section>
+
+    <section class="shell latest-section" id="latest">
+      <div class="section-header reveal"><div><div class="section-kicker"><span></span> REDAKSİYANIN SEÇİMİ</div><h2>Ən son <em>xəbərlər</em></h2></div><a class="section-more" href="#allNews">Bütün materiallar <span>↗</span></a></div>
+      <div class="latest-layout"><div class="latest-main"><div class="latest-grid" id="latestGrid"></div></div><aside class="editorial-sidebar"><div class="sidebar-heading"><span>GÜNDƏMİN NƏBZİ</span><i></i></div><div class="most-read-list" id="mostReadList"></div><div class="quote-card"><span class="quote-mark">“</span><p>Məlumatlı cəmiyyət güclü cəmiyyətin təməlidir.</p><small>GÜNDƏM REDAKSİYASI</small></div></aside></div>
+    </section>
+
+    <section class="category-section" id="categories"><div class="shell category-shell"><div class="category-title reveal"><div><div class="section-kicker light-kicker"><span></span> MARAQLI MÖVZULAR</div><h2>Diqqətiniz <em>haradadır?</em></h2></div><p>Oxumaq istədiyiniz istiqaməti seçin. Gündəm sizin marağınıza uyğunlaşır.</p></div><div class="category-chips" id="categoryChips"></div></div></section>
+
+    <section class="shell all-news-section" id="allNews">
+      <div class="section-header reveal"><div><div class="section-kicker"><span></span> XƏBƏR ARXİVİ</div><h2>Gündəm <em>axını</em></h2></div><div class="archive-count" id="archiveCount">Bütün materiallar</div></div>
+      <div class="archive-toolbar"><div class="archive-tabs"><span class="archive-tab active">Bütün xəbərlər</span><span class="archive-result" id="archiveResult"></span></div><label class="sort-box">Sıralama <select id="sortSelect"><option value="newest">Ən yenilər</option><option value="oldest">Ən köhnələr</option><option value="title">Başlıq A–Z</option></select></label></div>
+      <div class="archive-grid" id="archiveGrid"></div>
+      <div class="archive-load-wrap"><button type="button" id="loadMoreNews" class="load-more-button hidden">Daha çox xəbər göstər <span>↓</span></button></div>
+      <div class="empty-state hidden" id="emptyState"><span>⌕</span><h3>Uyğun material tapılmadı</h3><p>Axtarış sözünü və ya kateqoriya seçimini dəyişin.</p><button id="resetFilters" class="button-outline">Filtrləri təmizlə</button></div>
+    </section>
+
+    <section class="analysis-band" id="analysis"><div class="shell analysis-inner"><div class="analysis-copy"><div class="section-kicker light-kicker"><span></span> DAHA DƏRİN BAXIŞ</div><h2>Xəbərdən<br><em>daha artığı.</em></h2><p>Sadəcə nə baş verdiyini deyil, niyə baş verdiyini də anlamaq üçün təhlillər, izahlar və fərqli baxışlar.</p><a class="light-cta" href="#allNews">Təhlilləri oxu <span>↗</span></a></div><div class="analysis-visual"><div class="analysis-orbit orbit-a"></div><div class="analysis-orbit orbit-b"></div><div class="analysis-big-number">01<span>/</span>04</div><div class="analysis-vertical">MÜSTƏQİL BAXIŞ · DƏQİQ MƏLUMAT</div></div></div></section>
+
+    <section class="newsletter-section"><div class="shell newsletter-inner"><div><div class="section-kicker light-kicker"><span></span> GÜNDƏMDƏN GERİ QALMAYIN</div><h2>Vacib olanı<br><em>qaçırmayın.</em></h2><p>Seçilmiş başlıqlar və redaksiyanın gündəlik xülasəsi e-poçtunuzda.</p></div><form class="newsletter-form" id="newsletterForm"><label for="newsletterEmail">E-poçt ünvanınız</label><div class="newsletter-input"><input id="newsletterEmail" type="email" placeholder="ad@numune.az" required><button type="submit" aria-label="Abunə ol">→</button></div><small>Demo abunə formasıdır. Məlumatlar serverə göndərilmir.</small></form></div></section>
+  </main>
+
+  <footer class="site-footer" id="about"><div class="shell footer-main"><a class="wordmark footer-wordmark" href="#top"><span class="wordmark-symbol">G<span>.</span></span><span class="wordmark-name">GÜNDƏM<small>İNFORMASİYA PLATFORMASI</small></span></a><div class="footer-statement">Hadisələrə yaxın,<br><em>məlumata sadiq.</em></div><div class="footer-links"><a href="#top">Ana səhifə</a><a href="#latest">Son xəbərlər</a><a href="#categories">Kateqoriyalar</a><button data-open-login>Redaksiya girişi</button></div></div><div class="shell footer-bottom"><span>© <span id="currentYear"></span> Gündəm Media. Bütün hüquqlar qorunur.</span><span>OBYEKTİV · OPERATİV · MƏSULİYYƏTLİ</span><a href="#top">Yuxarı qayıt ↑</a></div></footer>
+
+  <div class="modal-backdrop" id="articleModal" aria-hidden="true"><article class="article-dialog"><button class="dialog-close" data-close="articleModal" aria-label="Bağla">×</button><div id="articleContent"></div></article></div>
+  <div class="modal-backdrop account-backdrop" id="accountModal" aria-hidden="true">
+    <section class="account-dialog" role="dialog" aria-modal="true" aria-labelledby="accountHeading">
+      <button class="dialog-close" data-close="accountModal" aria-label="Bağla">×</button>
+      <div class="account-story">
+        <div class="account-brand">G<span>.</span></div>
+        <div class="section-kicker light-kicker"><span></span> GÜNDƏM OXUCU KLUBU</div>
+        <h2>Gündəmə<br><em>öz ritminizdə</em> qoşulun.</h2>
+        <p>Oxu siyahınızı yaradın, maraqlandığınız mövzuları izləyin və seçilmiş materiallara bir yerdən qayıdın.</p>
+        <div class="account-benefits"><span>01 <b>Şəxsi oxu siyahısı</b></span><span>02 <b>Rahat hesab girişi</b></span><span>03 <b>Fərdi xəbər təcrübəsi</b></span></div>
+      </div>
+      <div class="account-form-side">
+        <div class="account-form-heading"><span class="account-eyebrow">ŞƏXSİ HESAB</span><h2 id="accountHeading">Oxucu hesabı</h2><p id="accountIntro">Gündəm təcrübənizi fərdiləşdirmək üçün qeydiyyatdan keçin.</p></div>
+        <div class="account-tabs"><button type="button" class="active" data-account-mode="register">Qeydiyyat</button><button type="button" data-account-mode="login">Hesaba giriş</button></div>
+        <form id="registerForm" class="account-form">
+          <div class="account-field-grid">
+            <div class="account-field"><label for="readerName">Ad və soyad</label><input id="readerName" name="name" autocomplete="name" placeholder="Adınız və soyadınız" required minlength="3"></div>
+            <div class="account-field"><label for="readerEmail">E-poçt ünvanı</label><input id="readerEmail" name="email" type="email" autocomplete="email" placeholder="ad@numune.az" required></div>
+            <div class="account-field"><label for="readerPassword">Şifrə</label><input id="readerPassword" name="password" type="password" autocomplete="new-password" placeholder="Ən azı 8 simvol" minlength="8" required></div>
+            <div class="account-field"><label for="readerPasswordConfirm">Şifrənin təkrarı</label><input id="readerPasswordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" placeholder="Şifrəni yenidən yazın" minlength="8" required></div>
+          </div>
+          <label class="account-consent"><input id="readerConsent" type="checkbox" required><span>İstifadə şərtləri və məxfilik qeydi ilə razıyam.</span></label>
+          <div class="account-message" id="registerMessage" aria-live="polite"></div>
+          <button class="button-primary full-width account-submit" type="submit">Hesab yarat <span>→</span></button>
+        </form>
+        <form id="readerLoginForm" class="account-form hidden">
+          <div class="account-field-grid account-login-fields">
+            <div class="account-field"><label for="readerLoginEmail">E-poçt ünvanı</label><input id="readerLoginEmail" type="email" autocomplete="email" placeholder="ad@numune.az" required></div>
+            <div class="account-field"><label for="readerLoginPassword">Şifrə</label><input id="readerLoginPassword" type="password" autocomplete="current-password" placeholder="Şifrəniz" required></div>
+          </div>
+          <div class="account-message" id="readerLoginMessage" aria-live="polite"></div>
+          <button class="button-primary full-width account-submit" type="submit">Hesaba daxil ol <span>→</span></button>
+        </form>
+        <div class="reader-session-panel hidden" id="readerSessionPanel"><div class="session-avatar">G</div><div><b id="readerSessionName">Oxucu</b><span id="readerSessionEmail"></span></div><button id="readerLogout" type="button">Çıxış et</button></div>
+        <small class="account-demo-note">Qeyd: Bu qeydiyyat prototipdə yalnız cari brauzerdə saxlanılır. İctimai istifadə üçün server və təhlükəsiz autentifikasiya tələb olunur.</small>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true"><section class="login-dialog"><button class="dialog-close" data-close="loginModal" aria-label="Bağla">×</button><div class="login-emblem">G<span>.</span></div><div class="section-kicker"><span></span> GÜNDƏM CMS</div><h2>Redaksiya<br><em>idarəetməsi.</em></h2><p>İş masasına daxil olmaq üçün hesab məlumatlarını daxil edin.</p><form id="loginForm"><label for="adminUsername">İstifadəçi adı</label><input id="adminUsername" autocomplete="username" placeholder="İstifadəçi adı" required><label for="adminPassword">Şifrə</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Şifrəniz" required><div class="login-error" id="loginError"></div><button class="button-primary full-width" type="submit">Daxil ol <span>→</span></button></form><div class="demo-credentials">Demo giriş: <b>admin</b> / <b>admin123</b><br><small>Bu məlumatlar yalnız prototip üçündür.</small></div></section></div>
+
+  <div class="admin-overlay" id="adminOverlay" aria-hidden="true">
+    <aside class="admin-sidebar"><a class="admin-brand" href="#"><span>G<span>.</span></span><b>GÜNDƏM<small>EDITORIAL CMS</small></b></a><div class="admin-menu-label">İŞ SAHƏSİ</div><button class="admin-nav active" data-admin-view="dashboard"><span>▦</span> İcmal</button><button class="admin-nav" data-admin-view="articles"><span>▤</span> Bütün xəbərlər</button><button class="admin-nav" data-admin-view="editor"><span>＋</span> Yeni material</button><div class="sidebar-separator"></div><div class="admin-menu-label">SİSTEM</div><button class="admin-nav" data-admin-view="settings"><span>⚙</span> Sayt məlumatları</button><div class="sidebar-bottom"><div class="admin-user"><div class="admin-avatar">A</div><div><b>Administrator</b><small>Baş redaktor</small></div><span class="online-dot"></span></div><button id="logoutButton" class="admin-logout">↪ Çıxış et</button></div></aside>
+    <section class="admin-workspace"><header class="admin-topbar"><div><button id="closeAdmin" class="return-site">← Sayta qayıt</button><span class="admin-top-separator">/</span><span id="adminCrumb">İcmal</span></div><div class="admin-top-actions"><span class="admin-live"><i></i> Sistem aktivdir</span><span class="admin-top-date" id="adminDate"></span><div class="admin-avatar small-avatar">A</div></div></header>
+      <div class="admin-view" id="adminDashboard"><div class="admin-page-intro"><div><div class="admin-eyebrow">REDAKSİYA İDARƏETMƏSİ</div><h1>Xoş gəlmisiniz, <em>redaktor.</em></h1><p>Platformanın məzmununu və nəşr vəziyyətini buradan izləyin.</p></div><button class="button-primary" id="dashboardNew">＋ Yeni xəbər</button></div>
+        <div class="metric-grid"><article class="metric-card"><div class="metric-top"><span>ÜMUMİ MATERİALLAR</span><span class="metric-icon">▤</span></div><strong id="metricTotal">0</strong><small>Bütün qeydə alınmış xəbərlər</small></article><article class="metric-card"><div class="metric-top"><span>YAYIMLANANLAR</span><span class="metric-icon green">↗</span></div><strong id="metricPublished">0</strong><small>Oxucular üçün açıqdır</small></article><article class="metric-card"><div class="metric-top"><span>QARALAMALAR</span><span class="metric-icon amber">✎</span></div><strong id="metricDrafts">0</strong><small>Redaktə gözləyən materiallar</small></article><article class="metric-card"><div class="metric-top"><span>KATEQORİYALAR</span><span class="metric-icon violet">▦</span></div><strong id="metricCategories">0</strong><small>Aktiv mövzu istiqamətləri</small></article></div>
+        <div class="admin-panels"><section class="admin-panel publication-panel"><div class="panel-heading"><div><h3>Nəşr dinamikası</h3><p>Son 7 gün üzrə material sayı</p></div><span class="panel-period">SON 7 GÜN</span></div><div class="bar-chart" id="publicationChart"></div></section><section class="admin-panel quick-panel"><div class="panel-heading"><div><h3>Sürətli əməliyyatlar</h3><p>Redaksiya işinə başlayın</p></div></div><button id="quickNew" class="quick-action"><span class="quick-action-icon">＋</span><span><b>Yeni xəbər yaz</b><small>Yeni material yaradın</small></span><i>→</i></button><button id="quickManage" class="quick-action"><span class="quick-action-icon secondary">▤</span><span><b>Məzmunu idarə et</b><small>Xəbərləri redaktə edin</small></span><i>→</i></button></section></div>
+        <section class="admin-panel recent-panel"><div class="panel-heading"><div><h3>Son materiallar</h3><p>Son redaktə edilmiş və ya yaradılmış xəbərlər</p></div><button class="panel-link" id="dashboardAll">Hamısına bax →</button></div><div class="table-scroll"><table class="admin-table"><thead><tr><th>MATERIAL</th><th>KATEQORİYA</th><th>STATUS</th><th>TARİX</th><th></th></tr></thead><tbody id="recentTableBody"></tbody></table></div></section>
+      </div>
+      <div class="admin-view hidden" id="adminArticles"><div class="admin-page-intro"><div><div class="admin-eyebrow">MƏZMUN MENECMENTİ</div><h1>Bütün <em>xəbərlər.</em></h1><p>Yayımlanan materialları və qaralamaları idarə edin.</p></div><button class="button-primary" id="articlesNew">＋ Yeni xəbər</button></div><div class="admin-panel articles-manager"><div class="manager-toolbar"><input id="adminSearch" type="search" placeholder="Başlıq və ya kateqoriya axtar..."><select id="adminStatus"><option value="all">Bütün statuslar</option><option value="published">Yayımlanıb</option><option value="draft">Qaralama</option></select></div><div class="table-scroll"><table class="admin-table"><thead><tr><th>MATERIAL</th><th>KATEQORİYA</th><th>MÜƏLLİF</th><th>STATUS</th><th>YENİLƏNİB</th><th>ƏMƏLİYYAT</th></tr></thead><tbody id="articlesTableBody"></tbody></table></div><div class="table-foot" id="tableFoot"></div></div></div>
+      <div class="admin-view hidden" id="adminEditor"><div class="admin-page-intro"><div><div class="admin-eyebrow">REDAKTOR PANELİ / MƏZMUN</div><h1 id="editorTitle">Yeni <em>material.</em></h1><p>Oxucular üçün keyfiyyətli və strukturlaşdırılmış xəbər hazırlayın.</p></div><span class="editor-status-note" id="editorDate">Yeni material</span></div><form id="articleForm" class="editor-layout"><div class="editor-main-column"><section class="admin-panel editor-panel"><div class="editor-section-heading"><span>01</span><div><h3>Əsas məlumatlar</h3><p>Başlıq və qısa təqdimat</p></div></div><label for="articleTitle">Xəbərin başlığı <b>*</b></label><input id="articleTitle" maxlength="120" placeholder="Xəbərin əsas başlığını yazın..." required><div class="input-meta"><span>Diqqətçəkən, aydın başlıq seçin</span><span id="titleCounter">0 / 120</span></div><label for="articleExcerpt">Qısa xülasə <b>*</b></label><textarea id="articleExcerpt" rows="3" maxlength="240" placeholder="Xəbərin əsas məğzini 1–2 cümlədə izah edin..." required></textarea><div class="input-meta"><span>Axtarış və xəbər kartlarında görünəcək</span><span id="excerptCounter">0 / 240</span></div><label for="articleBody">Xəbərin tam mətni <b>*</b></label>
+              <div class="rich-editor" id="richEditor">
+                <div class="editor-toolbar" id="editorToolbar" role="toolbar" aria-label="Mətn formatlama alətləri">
+                  <div class="toolbar-group">
+                    <button type="button" data-editor-action="bold" title="Qalın mətn (Ctrl+B)" aria-label="Qalın mətn"><strong>B</strong></button>
+                    <button type="button" data-editor-action="italic" title="Maili mətn (Ctrl+I)" aria-label="Maili mətn"><em>I</em></button>
+                    <button type="button" data-editor-action="h2" title="Bölmə başlığı" aria-label="Bölmə başlığı">H2</button>
+                    <button type="button" data-editor-action="h3" title="Kiçik başlıq" aria-label="Kiçik başlıq">H3</button>
+                  </div>
+                  <span class="toolbar-divider"></span>
+                  <div class="toolbar-group">
+                    <button type="button" data-editor-action="quote" title="Sitat əlavə et" aria-label="Sitat əlavə et">❝</button>
+                    <button type="button" data-editor-action="ul" title="Markerli siyahı" aria-label="Markerli siyahı">☷</button>
+                    <button type="button" data-editor-action="ol" title="Nömrəli siyahı" aria-label="Nömrəli siyahı">1.</button>
+                    <button type="button" data-editor-action="divider" title="Ayırıcı xətt" aria-label="Ayırıcı xətt">―</button>
+                  </div>
+                  <span class="toolbar-spacer"></span>
+                  <span class="toolbar-hint">Formatlama üçün mətni seçin</span>
+                </div>
+                <textarea id="articleBody" class="body-editor" rows="16" placeholder="Giriş paraqrafını yazın...
+
+Məqalənin əsas hissəsini yeni paraqraflarla davam etdirin..." required></textarea>
+                <div class="editor-input-footer"><span>Ctrl+B qalın · Ctrl+I maili · Boş sətir yeni paraqraf yaradır</span><span id="bodyStats">0 söz · 0 dəq. oxu</span></div>
+              </div>
+              <div class="input-meta"><span>Başlıq, sitat və siyahı düymələri mətnə format işarələri əlavə edir.</span><span id="bodyCounter">0 simvol</span></div></section><section class="admin-panel editor-panel"><div class="editor-section-heading"><span>02</span><div><h3>Media və müəllif</h3><p>Vizual material və mənbə məlumatları</p></div></div><label for="articleImage">Əsas şəkil URL-i</label><input id="articleImage" type="url" placeholder="https://..." autocomplete="url"><div class="image-preview hidden" id="imagePreview"><img id="imagePreviewImg" alt="Xəbər şəkli önizləməsi"><span>Şəkil önizləməsi</span></div><label for="articleImageAlt">Şəkil üçün alternativ mətn</label><input id="articleImageAlt" placeholder="Şəkildə nə təsvir olunduğunu yazın"><label for="articleAuthor">Müəllif / Redaksiya</label><input id="articleAuthor" placeholder="Gündəm redaksiyası"><p class="field-note">Şəkil keçidi HTTPS ilə başlamalıdır. Alternativ mətn əlçatanlıq və SEO üçün istifadə olunur.</p></section>
+              <section class="admin-panel editor-preview-panel"><div class="preview-panel-heading"><div><span class="preview-live-dot"></span><div><h3>Canlı önizləmə</h3><p>Oxucunun görəcəyi məqalə görünüşü</p></div></div><span class="preview-badge">CANLI</span></div><article class="editor-preview-paper"><div class="editor-preview-cover hidden" id="previewImageContainer"><img id="previewImage" alt="Məqalə şəkli önizləməsi"></div><div class="editor-preview-kicker" id="previewCategory">GÜNDƏM / KATEQORİYA</div><h2 id="previewTitle">Məqalənin başlığı burada görünəcək</h2><p class="editor-preview-excerpt" id="previewExcerpt">Qısa xülasə yazdıqca burada görünəcək.</p><div class="editor-preview-meta" id="previewMeta">Gündəm redaksiyası · İndi</div><div class="editor-preview-body" id="editorPreviewBody"><p>Məqalənin əsas mətni burada önizlənəcək.</p></div></article></section></div><div class="editor-side-column"><section class="admin-panel editor-panel"><div class="editor-section-heading"><span>03</span><div><h3>Nəşr parametrləri</h3><p>Kateqoriya və görünürlük</p></div></div><label for="articleCategory">Kateqoriya <b>*</b></label><select id="articleCategory" required><option value="">Kateqoriya seçin</option><option>Azərbaycan</option><option>Dünya</option><option>Siyasət</option><option>İqtisadiyyat</option><option>Texnologiya</option><option>İdman</option><option>Mədəniyyət</option><option>Təhlil</option></select><div class="status-choice"><label>Yayım statusu</label><label class="radio-row"><input type="radio" name="articleStatus" value="published" checked><span><b>Yayımla</b><small>Material saytda görünəcək</small></span></label><label class="radio-row"><input type="radio" name="articleStatus" value="draft"><span><b>Qaralama saxla</b><small>Yalnız admin panelində qalacaq</small></span></label></div></section><section class="admin-panel editor-panel seo-panel"><div class="editor-section-heading"><span>04</span><div><h3>Axtarış optimizasiyası</h3><p>SEO başlığı və ünvan</p></div></div><label for="articleSlug">Materialın URL-i</label><div class="slug-input-wrap"><span>gundem.az/xeber/</span><input id="articleSlug" type="text" maxlength="100" placeholder="xeber-basligi"></div><div class="input-meta"><span>Latın hərfləri və defis istifadə edin</span><span id="slugCounter">0 / 100</span></div><label for="articleSeoTitle">SEO başlığı</label><input id="articleSeoTitle" maxlength="70" placeholder="Axtarış sistemlərində görünəcək başlıq"><div class="input-meta"><span>Tövsiyə: 50–60 simvol</span><span id="seoTitleCounter">0 / 70</span></div><label for="articleSeoDescription">SEO təsviri</label><textarea id="articleSeoDescription" rows="3" maxlength="180" placeholder="Materialı axtarış nəticələrində qısa təqdim edin..."></textarea><div class="input-meta"><span>Tövsiyə: 140–160 simvol</span><span id="seoDescriptionCounter">0 / 180</span></div></section><section class="admin-panel editor-actions"><button type="submit" class="button-primary full-width" id="saveArticle">Dəyişiklikləri yadda saxla <span>→</span></button><button type="button" id="cancelEditor" class="button-quiet full-width">Ləğv et</button><p>Yadda saxladıqdan sonra material siyahısına yönləndiriləcəksiniz.</p></section></div></form></div>
+      <div class="admin-view hidden" id="adminSettings"><div class="admin-page-intro"><div><div class="admin-eyebrow">PLATFORMA PARAMETRLƏRİ</div><h1>Sayt <em>məlumatları.</em></h1><p>Prototipdə istifadə olunan sistem məlumatları.</p></div></div><section class="admin-panel settings-card"><div class="setting-row"><div><b>Platforma adı</b><small>Saytın ictimai adı</small></div><span>Gündəm</span></div><div class="setting-row"><div><b>Məlumat saxlanması</b><small>Brauzer yaddaşı (localStorage)</small></div><span class="setting-badge">Lokal demo</span></div><div class="setting-row"><div><b>Autentifikasiya</b><small>Demo istifadəçi məlumatları</small></div><span class="setting-badge warning">Server qoruması yoxdur</span></div><div class="setting-row"><div><b>Versiya</b><small>Front-end prototip</small></div><span>1.0.0</span></div><div class="settings-warning">Bu interfeys prototipdir. İctimai yayım üçün server tərəfli autentifikasiya, verilənlər bazası, rol icazələri və audit jurnalı əlavə edilməlidir.</div></section></div>
+    </section>
+  </div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+</body>
+</html>
